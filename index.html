@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<iframe name="oculto" style="display:none;"></iframe>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação de Riscos Psicossociais · NR-1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Barra de progresso fixa no topo -->
+    <div class="barra-progresso-fixa">
+        <div class="barra-progresso-preenchimento" id="barraProgresso"></div>
+    </div>
+
+    <header class="topo">
+        <div class="topo-conteudo">
+            <div class="topo-marca">
+                <div class="topo-icone" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L3 6v6c0 5.2 3.8 9.7 9 11 5.2-1.3 9-5.8 9-11V6l-9-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M12 8v8M8.5 12h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="topo-titulo">Saúde Ocupacional</p>
+                    <p class="topo-subtitulo">Santa Casa</p>
+                </div>
+            </div>
+            <div class="topo-status" id="topoStatus">
+                <span class="topo-status-numero" id="statusAtual">0</span>
+                <span class="topo-status-divisor">/</span>
+                <span class="topo-status-total">35</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="cartao-intro">
+            <span class="selo">NR-1 · Riscos Psicossociais</span>
+            <h1>Avaliação de Riscos Psicossociais</h1>
+            <p class="descricao">
+                Este questionário ajuda a identificar fatores psicossociais no ambiente de trabalho,
+                conforme a Norma Regulamentadora NR-1. Suas respostas são confidenciais e
+                fundamentais para a melhoria contínua do nosso ambiente de trabalho.
+            </p>
+            <div class="info-tempo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                Tempo estimado: 8–10 minutos
+            </div>
+        </section>
+
+        <form id="nr1Form" novalidate>
+
+            <!-- Identificação -->
+            <section class="cartao cartao-identificacao">
+                <h2 class="cartao-secao-titulo">Identificação</h2>
+
+                <div class="grade-campos">
+
+                    <div class="campo campo-largo">
+                        <label for="nome">Nome completo</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite seu nome completo"
+                            autocomplete="name"
+                            required>
+                        <span class="campo-erro" data-erro-para="nome">Informe seu nome completo.</span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="setor">Setor</label>
+                        <div class="select-wrapper">
+                            <select id="setor" name="setor" required>
+                                <option value="" disabled selected>Selecione...</option>
+                                <option>Ala Cirúrgica</option>
+                                <option>ALMOXARIFADO</option>
+                                <option>ALMOXARIFADO FARMÁCIA</option>
+                                <option>AMBULATÓRIO GERAL</option>
+                                <option>AMBULATÓRIO ORTOP</option>
+                                <option>ASSISTENTE SOCIAL</option>
+                                <option>BANCO DE SANGUE</option>
+                                <option>BERÇÁRIO</option>
+                                <option>CENTRO CIRÚRGICO</option>
+                                <option>CENTRO OBTSTETRICO</option>
+                                <option>CLÍNICA MÉDICA</option>
+                                <option>COMPRAS</option>
+                                <option>CONSULTORIOS IMAGENS</option>
+                                <option>CONTABILIDADE</option>
+                                <option>COZINHA/COPA</option>
+                                <option>ESTABILIZAÇÃO</option>
+                                <option>FARMÁCIA</option>
+                                <option>FATURAMENTO 1</option>
+                                <option>FATURAMENTO 2</option>
+                                <option>FINANCEIRO</option>
+                                <option>HIGIENIZAÇÃO</option>
+                                <option>JURÍDICO</option>
+                                <option>LACTARIO</option>
+                                <option>MANUTENÇÃO</option>
+                                <option>MATENRIDADE</option>
+                                <option>NIR</option>
+                                <option>PEDIATRIA</option>
+                                <option>PRÉ PARTO</option>
+                                <option>PSICOLOGIA</option>
+                                <option>PSIQUIATRIA</option>
+                                <option>RECEPÇÃO GERAL</option>
+                                <option>RECEPÇÃO IMAGEM</option>
+                                <option>RECURSOS HUMANOS</option>
+                                <option>ROUPARIA</option>
+                                <option>SAME/SEG TRABALHO</option>
+                                <option>SCIH</option>
+                                <option>T.I</option>
+                                <option>UTI</option>
+                            </select>
+                            <svg class="select-seta" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="campo-erro" data-erro-para="setor">Selecione seu setor.</span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="turno">Escala / Turno</label>
+                        <div class="select-wrapper">
+                            <select id="turno" name="turno" required>
+                                <option value="" disabled selected>Selecione...</option>
+                                <option>Administrativo 5x2</option>
+                                <option>12x36 Diurno par</option>
+                                <option>12x36 Diurno ímpar</option>
+                                <option>12x36 Noturno par</option>
+                                <option>12x36 Noturno ímpar</option>
+                            </select>
+                            <svg class="select-seta" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="campo-erro" data-erro-para="turno">Selecione seu turno.</span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="data">Data do preenchimento</label>
+                        <input
+                            type="text"
+                            id="data"
+                            name="data"
+                            readonly>
+                    </div>
+
+                </div>
+            </section>
+
+            <hr class="divisor">
+
+            <h2 class="secao-titulo-grande">Questionário</h2>
+            <p class="secao-instrucao">
+                Para cada afirmação, selecione a alternativa que melhor representa sua percepção.
+            </p>
+
+            <!-- As 35 perguntas são inseridas aqui dinamicamente pelo JavaScript -->
+            <div id="perguntas"></div>
+
+            <section class="cartao cartao-envio">
+                <p class="envio-texto" id="resumoEnvio">Responda todas as perguntas para liberar o envio.</p>
+                <button type="submit" id="botaoEnviar">
+                    <span>Enviar questionário</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </section>
+
+        </form>
+
+        <div class="tela-sucesso" id="telaSucesso" hidden>
+            <div class="sucesso-icone">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>Questionário enviado</h2>
+            <p>Obrigado por contribuir com a avaliação de riscos psicossociais. Suas respostas foram registradas.</p>
+        </div>
+
+    </main>
+
+    <!-- Botão flutuante de navegação rápida -->
+    <button type="button" class="botao-topo" id="botaoVoltarTopo" aria-label="Voltar ao topo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
